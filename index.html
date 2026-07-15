@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>シッター募集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kosugi+Maru&family=Sawarabi+Mincho&family=Yomogi&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --taupe:#877573;      /* 本文・見出しベース */
+  --sage:#80a9a8;       /* アクセント（青緑） */
+  --tan:#e1ae80;        /* アクセント（オレンジ／タン） */
+  --pink:#d88f9a;       /* アクセント（ローズ） */
+  --gray:#fafafa;       /* セクション背景（薄グレー） */
+  --gray2:#f5f5f5;
+  --line:#e6ded9;
+  --white:#fff;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:"Kosugi Maru",sans-serif;color:var(--taupe);line-height:1.9;font-size:15px;background:var(--white);overflow-x:hidden;-webkit-text-size-adjust:100%}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+section{width:100%}
+
+/* ===== image placeholder ===== */
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;background:#f1ebe6;border:1px dashed #cbbcb2;color:#b3a396;font-size:12px;letter-spacing:.03em}
+.ph.circle{border-radius:50%}
+
+/* ===== section heading (明朝・2トーン・中央ダッシュ) ===== */
+.sec-h{font-family:"Sawarabi Mincho",serif;font-weight:400;text-align:center;color:var(--taupe);font-size:clamp(26px,3.2vw,36px);letter-spacing:.12em;line-height:1.5;padding:8px 0 0}
+.sec-h .sage{color:var(--sage)}
+.sec-h .tan{color:var(--tan)}
+.sec-h .pink{color:var(--pink)}
+.sec-h::after{content:"";display:block;width:38px;height:2px;background:var(--taupe);opacity:.55;margin:16px auto 0}
+.lead-c{text-align:center;margin:26px 0;font-size:15px}
+
+/* ===== deco (halftone dots / confetti) ===== */
+.deco{position:absolute;pointer-events:none;z-index:0}
+.dots{width:230px;height:150px;background-image:radial-gradient(currentColor 30%,transparent 33%);background-size:17px 17px;opacity:.45;-webkit-mask:radial-gradient(circle at 55% 45%,#000 55%,transparent 74%);mask:radial-gradient(circle at 55% 45%,#000 55%,transparent 74%)}
+.dots.sage{color:var(--sage)}
+.dots.pink{color:var(--pink)}
+.dots.tan{color:var(--tan)}
+
+/* ===== top bar (logo) ===== */
+.hero{position:relative;width:100%;min-height:660px;overflow:hidden;background:#efe9e3}
+.hero .ph-mv{position:absolute;inset:0;border:none;border-radius:0;background:url('lp-image/sitter1.jpg') center 28%/cover no-repeat}
+.hero .ph-mv::after{content:"";position:absolute;inset:0;background:linear-gradient(102deg,rgba(255,255,255,.86) 0%,rgba(255,255,255,.62) 32%,rgba(255,255,255,.18) 58%,rgba(255,255,255,0) 100%)}
+.hero .inner{position:relative;z-index:2;max-width:1200px;margin:0 auto;padding:40px 24px}
+.hero .logo{font-family:"Caveat",cursive;font-weight:700;font-size:46px;letter-spacing:1px;color:var(--sage);line-height:1}
+.hero .logo small{display:block;font-family:"Kosugi Maru";font-size:12px;letter-spacing:.5em;color:var(--taupe);margin-top:2px}
+.hero .catch{margin-top:70px;font-family:"Yomogi",cursive;color:var(--sage);font-size:clamp(30px,5vw,52px);line-height:1.5;text-shadow:0 1px 0 #fff}
+.hero .catch .u{border-bottom:4px solid var(--pink);padding-bottom:4px}
+.hero .arrow{font-family:"Yomogi";color:var(--taupe);font-size:34px;margin:6px 0 0 40px}
+.ribbon{display:inline-block;position:relative;margin-top:14px;background:var(--pink);color:#fff;font-family:"Yomogi",cursive;font-size:clamp(26px,4vw,40px);padding:10px 40px;box-shadow:0 3px 0 rgba(0,0,0,.06)}
+.ribbon::before,.ribbon::after{content:"";position:absolute;top:0;bottom:0;width:18px;background:var(--pink)}
+.ribbon::before{left:-16px;clip-path:polygon(0 50%,100% 0,100% 100%)}
+.ribbon::after{right:-16px;clip-path:polygon(100% 50%,0 0,0 100%)}
+.bosyu{font-family:"Yomogi",cursive;color:var(--tan);font-size:clamp(30px,5vw,50px);margin-top:10px}
+.hero .cta{display:inline-block;margin-top:26px;background:#fff;color:var(--taupe);border:2px solid var(--taupe);border-radius:8px;font-family:"Sawarabi Mincho";font-size:19px;letter-spacing:.1em;padding:16px 40px;box-shadow:4px 4px 0 rgba(135,117,115,.18)}
+.hero .cta:hover{background:var(--taupe);color:#fff}
+
+/* ===== global nav ===== */
+.gnav{position:sticky;top:0;z-index:50;background:#fff;border-bottom:1px solid var(--line)}
+.gnav ul{list-style:none;display:flex;justify-content:center;flex-wrap:nowrap;overflow-x:auto;max-width:1200px;margin:0 auto;scrollbar-width:none}
+.gnav ul::-webkit-scrollbar{display:none}
+.gnav li+li{border-left:1px solid var(--line)}
+.gnav a{display:block;padding:16px 20px;font-size:14px;color:var(--taupe);white-space:nowrap;letter-spacing:.04em}
+.gnav a:hover{color:var(--sage)}
+
+/* ===== top-text section ===== */
+.top-text{position:relative;padding:70px 0 60px;text-align:center;background:#fff}
+.top-text .spark{color:var(--tan);font-size:26px;margin:0 8px}
+.top-text .l1{font-family:"Sawarabi Mincho";font-size:clamp(28px,4vw,40px);color:var(--sage);letter-spacing:.1em;position:relative;display:inline-block}
+.top-text .l1::after{content:"";display:block;height:3px;background:var(--pink);opacity:.7;margin-top:4px}
+.top-text .l2{font-family:"Sawarabi Mincho";font-size:clamp(24px,3.4vw,34px);color:var(--taupe);letter-spacing:.1em;margin-top:8px}
+
+/* ===== empathy panel ===== */
+.empathy{background:var(--gray);border-radius:10px;max-width:960px;margin:34px auto 0;padding:44px 40px}
+.emp-item{display:flex;gap:20px;align-items:flex-start;padding:18px 0}
+.emp-item .ic{flex:0 0 auto;width:56px;height:56px;border-radius:50%;border:2px solid currentColor;display:grid;place-items:center;font-size:26px}
+.emp-item.c1{color:var(--tan)} .emp-item.c2{color:var(--pink)} .emp-item.c3{color:var(--sage)}
+.emp-item .q{font-size:16px;color:inherit;font-weight:400}
+.emp-item .a{color:var(--taupe);margin-top:8px;font-size:15px}
+.emp-item .a u{text-decoration:none;border-bottom:2px solid var(--taupe);padding-bottom:1px}
+
+/* ===== section base spacing ===== */
+.sec{position:relative;padding:64px 0;overflow:hidden}
+.sec.gray{background:var(--gray)}
+
+/* ===== merit ===== */
+.merit-grid{display:grid;grid-template-columns:1fr 1fr;gap:36px 48px;max-width:960px;margin:44px auto 0;position:relative;z-index:1}
+.merit-item{display:flex;gap:16px}
+.merit-item .no{flex:0 0 auto;text-align:center;line-height:1}
+.merit-item .no .m{display:block;font-family:"Caveat";font-size:20px;color:var(--sage);transform:rotate(-8deg)}
+.merit-item .no .n{font-family:"Caveat";font-weight:700;font-size:46px;color:var(--sage)}
+.merit-item h3{font-size:19px;color:var(--taupe);font-weight:400;margin-bottom:12px}
+.merit-item p{font-size:14px;line-height:2}
+.mark{background:var(--taupe);color:#fff;padding:2px 6px;border-radius:3px;line-height:1.9;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+
+/* ===== job ===== */
+.job-wrap{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:0;margin-top:20px}
+.job-photo{position:relative;min-height:520px}
+.job-photo .ph{position:absolute;inset:0 0 0 calc(-50vw + 50%);border-radius:0;border:none;clip-path:polygon(0 0,100% 0,100% 82%,0 100%)}
+.job-photo .vlabel{position:absolute;right:-14px;top:40%;writing-mode:vertical-rl;font-size:12px;color:var(--taupe);background:#fff;border:1px solid var(--line);padding:14px 6px;z-index:3}
+.spec{border:1px dashed #d8cabf;border-radius:8px;padding:26px;background:#fff}
+.spec .time{max-width:320px;margin:0 auto 22px;text-align:center;border:1px solid var(--line);border-radius:6px;padding:14px;color:var(--taupe)}
+.spec .time .k{font-size:13px;color:#b19f96}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.spec-box{border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.spec-box .hd{background:var(--tan);color:#fff;text-align:center;padding:8px;font-size:14px}
+.spec-box .bd{padding:14px;text-align:center;color:var(--taupe)}
+.spec-box .bd ul{list-style:none;text-align:left;display:inline-block}
+.spec-box .bd li{padding:2px 0}
+.spec .note{grid-column:1/-1;text-align:center;color:#b19f96;font-size:13px;margin-top:6px}
+
+/* ===== revenue ===== */
+.hex{position:relative;width:300px;height:170px;margin:30px auto 40px;display:grid;place-items:center}
+.hex .shape{position:absolute;inset:0;background:var(--taupe);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.hex .shape.in{inset:2px;background:#fff}
+.hex .txt{position:relative;text-align:center;z-index:2}
+.hex .txt .big{color:var(--taupe);font-size:20px}
+.hex .txt .big b{color:var(--pink);font-size:34px;font-family:"Sawarabi Mincho";font-weight:400}
+.hex .txt small{color:#b19f96;font-size:12px}
+.hex .pt{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:17px;font-weight:700;color:var(--pink);white-space:nowrap;z-index:2}
+.rev-title{text-align:center;font-family:"Sawarabi Mincho";font-size:22px;color:var(--taupe);letter-spacing:.1em;margin-bottom:22px}
+.formula{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:0;max-width:960px;margin:0 auto}
+.f-box{width:200px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
+.f-box.dash{border-style:dashed;border-color:var(--pink)}
+.f-box .hd{background:var(--pink);color:#fff;text-align:center;padding:8px;font-size:14px}
+.f-box .bd{padding:22px 14px;text-align:center;color:var(--taupe);font-size:14px;min-height:96px;display:flex;align-items:center;justify-content:center;flex-direction:column}
+.f-plus{display:flex;align-items:center;font-size:26px;color:var(--taupe);padding:0 12px}
+
+/* ===== example income ===== */
+.cases{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:1000px;margin:40px auto 0}
+.case .cap{font-family:"Caveat";font-weight:700;font-size:26px;color:var(--taupe);text-align:center;border:2px solid var(--taupe);border-radius:26px;padding:6px;margin-bottom:14px}
+.case .sub{text-align:center;color:var(--sage);font-size:20px;font-family:"Sawarabi Mincho";margin-bottom:16px}
+.case .top{display:flex;gap:16px;align-items:center;margin-bottom:16px}
+.case .top .ph{width:130px;height:130px;flex:0 0 auto}
+.stat{flex:1}
+.stat .row{display:flex;justify-content:space-between;border-bottom:1px dotted var(--line);padding:6px 0;font-size:14px}
+.stat .row span:first-child{color:#b19f96}
+.day{position:relative;border:1px dashed #d8cabf;border-radius:8px;padding:22px 18px;margin-bottom:18px}
+.day .tab{position:absolute;top:-14px;right:16px;background:var(--taupe);color:#fff;font-size:12px;padding:5px 12px;border-radius:4px}
+.day .cols{display:grid;grid-template-columns:1fr;gap:2px}
+.day.two .cols{grid-template-columns:1fr 1fr;gap:18px}
+.day .t{font-size:14px}
+.day .t time{color:var(--sage);font-weight:700;margin-right:6px}
+.day .ar{color:#c9bcb2;text-align:left;font-size:12px;line-height:1}
+.pay-boxes{display:flex;justify-content:center;align-items:flex-start;gap:0;margin-bottom:14px}
+.pay-boxes .pb{width:110px;text-align:center}
+.pay-boxes .pb .k{font-size:12px;color:var(--taupe);border-bottom:1px solid var(--taupe);display:inline-block;padding:0 6px 2px;margin-bottom:6px}
+.pay-boxes .pb .v{border:1px solid var(--line);border-radius:6px;padding:10px;font-size:14px;color:var(--taupe)}
+.pay-boxes .pl{align-self:center;font-size:20px;color:var(--taupe);padding:0 6px}
+.total{text-align:center}
+.total .lb{font-size:14px;color:var(--taupe);margin-right:8px}
+.total .num{font-family:"Caveat";font-weight:700;font-size:40px;color:var(--pink);border-bottom:3px solid var(--sage);padding:0 6px}
+.total .bub{font-size:10px;color:#b19f96;border:1px solid var(--line);border-radius:10px;padding:2px 6px;margin-left:6px}
+
+/* ===== senior voice ===== */
+.voices{display:grid;grid-template-columns:1fr 1fr;gap:26px;max-width:1000px;margin:40px auto 0;position:relative;z-index:1}
+.voice-empty{border:none;background:none}
+.vcard{position:relative;border:1px solid var(--tan);border-radius:8px;padding:26px 22px 22px}
+.vcard .tab{position:absolute;top:0;left:22px;transform:translateY(-50%);background:var(--tan);color:#fff;font-size:14px;padding:5px 16px;border-radius:4px}
+.vcard .meta{text-align:right;font-size:13px;color:var(--taupe);margin-bottom:10px}
+.vcard .meta .k{color:var(--tan);margin-left:12px}
+.vcard p{font-size:14px;line-height:2}
+.vcard .em{color:var(--tan)}
+.voice-photo{position:absolute;top:60px;right:calc(-50vw + 50%);width:46vw;max-width:640px;height:440px;z-index:0}
+.voice-photo .ph{width:100%;height:100%;clip-path:polygon(8% 0,100% 0,100% 100%,0 100%)}
+
+/* ===== flow ===== */
+.flow-sec{position:relative;padding-top:0;background:#fff}
+.flow-hero{position:relative}
+.flow-top-photo{width:100%;height:460px}
+.flow-title{position:absolute;top:28px;left:50%;transform:translateX(-50%);margin:0;max-width:calc(100% - 32px);padding:14px 40px 20px;z-index:2;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.5),0 1px 3px rgba(0,0,0,.4)}
+.flow-title .pink{color:#fff}
+.flow-title::after{background:#fff;opacity:.9}
+.flow-panel{background:#fff;max-width:1200px;margin:0 auto;position:relative;padding:44px 24px 64px}
+.flow-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:30px;max-width:1000px;margin:30px auto 0}
+.fstep{text-align:center}
+.fstep .no{font-family:"Caveat";font-weight:700;color:var(--pink);font-size:16px;text-align:left;margin-left:10px}
+.fstep .no b{font-size:34px;display:block;line-height:.9}
+.fstep .ph{width:200px;height:200px;margin:6px auto 16px}
+.fstep h3{color:var(--pink);font-size:18px;font-weight:400;margin-bottom:10px}
+.fstep p{font-size:14px}
+.fstep .fine{font-size:11px;color:#b19f96;margin-top:8px;line-height:1.7}
+.flow-help{border:1px dashed #d8cabf;border-radius:8px;max-width:640px;margin:34px auto 0;padding:0 20px 20px;position:relative;text-align:center}
+.flow-help .ttl{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:4px;padding:6px 18px;color:var(--taupe);font-size:14px;transform:translateY(-50%)}
+.flow-help p{font-size:13px}
+.flow-help a{color:var(--sage);text-decoration:underline}
+
+/* ===== information (accordion) ===== */
+.acc{max-width:960px;margin:34px auto 0}
+.acc details{margin-bottom:20px}
+.acc summary{list-style:none;cursor:pointer;border:1px solid var(--taupe);border-bottom-width:4px;border-radius:4px;padding:18px 22px;font-family:"Sawarabi Mincho";font-size:18px;color:var(--taupe);display:flex;justify-content:space-between;align-items:center;letter-spacing:.05em}
+.acc summary::-webkit-details-marker{display:none}
+.acc summary .chev{color:var(--taupe);transition:transform .2s}
+.acc details[open] summary .chev{transform:rotate(180deg)}
+.acc .body{padding:20px 22px;font-size:14px;line-height:2;color:var(--taupe)}
+.acc .body .pt{display:flex;gap:12px;align-items:flex-start;padding:8px 0}
+.acc .body .pt .n{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:var(--tan);color:#fff;display:grid;place-items:center;font-size:13px}
+.acc .faqline{border-top:1px dotted var(--line);padding:14px 0}
+.acc .faqline .q{color:var(--sage)}
+
+/* ===== conditions ===== */
+.cond{max-width:820px;margin:30px auto 0}
+.cond .blk{margin-bottom:22px}
+.cond .lbl{display:inline-block;background:var(--taupe);color:#fff;font-size:14px;padding:5px 18px;border-radius:4px;margin-bottom:12px}
+.cond .lbl.wel{background:var(--sage)}
+.cond p{font-size:15px;margin-bottom:6px}
+.cond .desc{font-size:13px;color:#b19f96;margin-bottom:14px}
+
+/* ===== form ===== */
+.form-sec{background:var(--gray);padding:64px 0}
+.form{max-width:720px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:34px}
+.frow{margin-bottom:22px}
+.frow label{display:block;font-size:15px;color:var(--taupe);margin-bottom:8px}
+.frow .req{background:var(--pink);color:#fff;font-size:11px;padding:2px 8px;border-radius:3px;margin-left:8px}
+.frow .opt{background:#c9bcb2;color:#fff;font-size:11px;padding:2px 8px;border-radius:3px;margin-left:8px}
+.frow input,.frow select,.frow textarea{width:100%;border:1px solid #d8cabf;border-radius:5px;padding:12px;font-size:16px;font-family:inherit;color:var(--taupe);background:#fffdfb}
+.frow .two{display:flex;gap:12px}
+.frow .two>*{flex:1}
+.hint{font-size:12px;color:#b19f96;margin-top:6px}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:13px;margin:8px 0 20px}
+.agree input{width:20px;height:20px;flex:0 0 auto;margin-top:2px;accent-color:var(--pink)}
+.agree a{color:var(--sage);text-decoration:underline}
+.submit{display:block;width:100%;background:var(--pink);color:#fff;border:none;border-radius:8px;font-family:"Sawarabi Mincho";font-size:19px;letter-spacing:.1em;padding:16px;cursor:pointer}
+.submit:hover{opacity:.9}
+
+/* ===== footer ===== */
+footer{background:#fff;border-top:1px solid var(--line);text-align:center;padding:34px 20px}
+footer .logo{font-family:"Caveat";font-weight:700;font-size:34px;color:var(--sage)}
+footer .cp{font-size:11px;color:#b19f96;margin-top:12px}
+
+/* ===== responsive ===== */
+@media(max-width:820px){
+  .gnav ul{justify-content:flex-start}
+  .empathy{padding:30px 20px}
+  .merit-grid{grid-template-columns:1fr;gap:26px}
+  .job-wrap{grid-template-columns:1fr}
+  .job-photo{min-height:240px;order:-1}
+  .job-photo .ph{position:relative;inset:auto;height:240px;clip-path:none}
+  .job-photo .vlabel{display:none}
+  .spec-grid{grid-template-columns:1fr}
+  .formula{gap:14px}
+  .f-box{width:100%}
+  .f-plus{width:100%;justify-content:center;padding:0}
+  .cases{grid-template-columns:1fr}
+  .day.two .cols{grid-template-columns:1fr 1fr}
+  .voices{grid-template-columns:1fr}
+  .voice-empty{display:none}
+  .voice-photo{display:none}
+  .flow-steps{grid-template-columns:1fr;gap:36px}
+  .fstep .ph{width:180px;height:180px}
+  .hero{min-height:560px}
+  .hero .ph-mv{position:relative;height:560px}
+  .hero .inner{position:absolute;inset:0}
+}
+
+/* ===== motion / animations ===== */
+@media(prefers-reduced-motion:no-preference){
+  @keyframes fadeUp{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+  @keyframes popIn{0%{opacity:0;transform:scale(.85)}60%{transform:scale(1.05)}100%{opacity:1;transform:scale(1)}}
+  @keyframes floaty{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+  @keyframes floatRot{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-8px) rotate(1.5deg)}}
+  @keyframes sheen{0%{background-position:-140% 0}60%,100%{background-position:140% 0}}
+
+  /* hero entrance */
+  .hero .logo{animation:fadeUp .8s ease both}
+  .hero .catch{animation:fadeUp .9s .12s ease both}
+  .hero .arrow{animation:fadeUp .9s .24s ease both}
+  .hero .cta{animation:popIn .7s .4s ease both}
+
+  /* continuous deco */
+  .deco.dots{animation:floaty 6s ease-in-out infinite}
+  .hex{animation:floatRot 7s ease-in-out infinite}
+
+  /* hover micro-interactions */
+  .cta{transition:transform .25s ease,box-shadow .25s ease,background .25s ease,color .25s ease}
+  .cta:hover{transform:translateY(-3px)}
+  .case,.vcard,.f-box{transition:transform .3s ease,box-shadow .3s ease}
+  .case:hover,.vcard:hover{transform:translateY(-6px);box-shadow:0 14px 30px rgba(135,117,115,.16)}
+  .f-box:hover{transform:translateY(-4px)}
+  .case .top .ph,.fstep .ph{transition:transform .35s ease}
+  .case:hover .top .ph{transform:scale(1.05)}
+  .fstep:hover .ph{transform:scale(1.06)}
+
+  /* scroll reveal (JS-guarded; no-JS = fully visible) */
+  .js-reveal .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s ease,transform .7s ease}
+  .js-reveal .reveal.in{opacity:1;transform:none}
+}
+</style>
+</head>
+<body id="top">
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="ph-mv"></div>
+  <div class="inner">
+    <div class="logo">bebi-mama<small>ベ ビ マ マ</small></div>
+    <div class="catch"><span class="u">あなたらしさ</span>を<br>活かして働ける</div>
+    <div class="arrow">↙</div>
+    <div class="ribbon">ベビーシッター</div>
+    <div class="bosyu">募集中!</div>
+    <div><a href="#form" class="cta">無料登録説明会に応募する &gt;</a></div>
+  </div>
+</section>
+
+<!-- ===== GLOBAL NAV ===== -->
+<nav class="gnav">
+  <ul>
+    <li><a href="#top">トップ</a></li>
+    <li><a href="#merit">メリット</a></li>
+    <li><a href="#job">仕事内容</a></li>
+    <li><a href="#revenue">報酬・収入</a></li>
+    <li><a href="#example_income">シッターの1日</a></li>
+    <li><a href="#senior_voice">先輩の声</a></li>
+    <li><a href="#flow">仕事までの流れ</a></li>
+    <li><a href="#information">役立ち情報</a></li>
+    <li><a href="#form">応募フォーム</a></li>
+  </ul>
+</nav>
+
+<!-- ===== TOP TEXT ===== -->
+<section class="top-text">
+  <div class="container">
+    <span class="spark">✦</span>
+    <div class="l1">全て自分で決められる</div>
+    <div class="l2">ベビーシッターのお仕事!</div>
+
+    <div class="empathy">
+      <div class="emp-item c1">
+        <div class="ic">☺</div>
+        <div>
+          <div class="q">保育園・幼稚園で働いたけど責任と給与が釣り合っていなかった</div>
+          <div class="a"><u>自分で時給、スケジュール、場所を決められる</u>ことができます！</div>
+        </div>
+      </div>
+      <div class="emp-item c2">
+        <div class="ic">✿</div>
+        <div>
+          <div class="q">ベビーシッターの経験はないけど保育・育児の資格・経験がある</div>
+          <div class="a">保育・医療の経験・資格をお持ちの方、子育て経験のある<u>パパ・ママ大歓迎</u>！</div>
+        </div>
+      </div>
+      <div class="emp-item c3">
+        <div class="ic">♪</div>
+        <div>
+          <div class="q">資格や経験はないけど英語やピアノが得意</div>
+          <div class="a">楽器やダンス・語学力・スポーツなど、<u>知識や得意なことを活かして</u>時給アップもできる！</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MERIT ===== -->
+<section class="sec gray" id="merit">
+  <div class="deco dots sage" style="top:20px;right:0"></div>
+  <div class="container">
+    <h2 class="sec-h">ベビママで働く<span class="sage">メリット</span></h2>
+    <div class="merit-grid">
+      <div class="merit-item">
+        <div class="no"><span class="m">merit</span><span class="n">1</span></div>
+        <div><h3>都合のいいスケジュールで働ける</h3><p><span class="mark">自分のペースで好きな時間</span>で働くことができます</p></div>
+      </div>
+      <div class="merit-item">
+        <div class="no"><span class="m">merit</span><span class="n">2</span></div>
+        <div><h3>ベビママで保険加入しています</h3><p>シッティング中のお子様の不慮の怪我の場合にも、ベビママでは<span class="mark">賠償責任保険</span>に加入しており最大1億円までの保険が適用されます。</p></div>
+      </div>
+      <div class="merit-item">
+        <div class="no"><span class="m">merit</span><span class="n">3</span></div>
+        <div><h3>1200円〜好きな時給で働ける</h3><p>好きな時給で働けます。月5回のお仕事で5万円、Wワークで10万以上、<span class="mark">フルタイムで40万以上も可能</span>です。</p></div>
+      </div>
+      <div class="merit-item">
+        <div class="no"><span class="m">merit</span><span class="n">4</span></div>
+        <div><h3>他社より手数料が低い！</h3><p>ベビママの手数料は保護者手数料は15%、<span class="mark">シッター手数料は無し！</span></p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== JOB ===== -->
+<section class="sec" id="job">
+  <div class="container">
+    <h2 class="sec-h">ベビーシッターの<span class="tan">仕事内容</span></h2>
+    <div class="job-wrap">
+      <div class="job-photo">
+        <div class="ph" style="background:url('lp-image/1000002253.jpg') center 40%/cover no-repeat"></div>
+        <div class="vlabel">ご自身で自由に設定できます</div>
+      </div>
+      <div class="spec">
+        <div class="time"><div class="k">シッティング時間</div>1時間〜15分単位</div>
+        <div class="spec-grid">
+          <div class="spec-box"><div class="hd">年齢</div><div class="bd">0〜18歳未満</div></div>
+          <div class="spec-box"><div class="hd">提供サービス</div><div class="bd"><ul><li>個別</li><li>保育</li><li>送迎</li><li>病児・病後児保育</li><li>障がい児保育</li><li>保けいこ</li><li>家庭教師</li><li>簡単な家事</li></ul></div></div>
+          <div class="spec-box"><div class="hd">シッティング人数</div><div class="bd">3人</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== REVENUE ===== -->
+<section class="sec gray" id="revenue">
+  <div class="deco dots pink" style="bottom:20px;left:0"></div>
+  <div class="container">
+    <h2 class="sec-h">ベビママの<span class="pink">報酬・収入</span></h2>
+    <div class="hex">
+      <div class="shape"></div><div class="shape in"></div>
+      <div class="pt">1pt＝1円</div>
+      <div class="txt"><div class="big">時給<b>1,200pt</b>〜</div><small>ご自身で自由に設定できます</small></div>
+    </div>
+    <div class="rev-title">シッティング料</div>
+    <div class="formula">
+      <div class="f-box"><div class="hd">基本料金</div><div class="bd">1200pt〜</div></div>
+      <div class="f-plus">＋</div>
+      <div class="f-box"><div class="hd">オプション料金</div><div class="bd">年齢加算<br>2人目料金など<br>自分で設定OK</div></div>
+      <div class="f-plus">＋</div>
+      <div class="f-box"><div class="hd">交通費</div><div class="bd">往復交通費</div></div>
+      <div class="f-plus">&nbsp;</div>
+      <div class="f-box dash"><div class="hd">保護者手数料</div><div class="bd">（基本料金＋オプション料金）の15%を保護者に上乗せで加算して請求</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== EXAMPLE INCOME ===== -->
+<section class="sec" id="example_income">
+  <div class="container">
+    <h2 class="sec-h">モデル<span class="pink">収入</span>&amp;シッターさんの<span class="pink">1日</span></h2>
+    <div class="cases">
+      <!-- case 1 -->
+      <div class="case">
+        <div class="cap">Case 1</div>
+        <div class="sub">4歳のお子様の送迎</div>
+        <div class="top">
+          <div class="ph circle" style="background:url('lp-image/jpwoman1.jpg') center/cover no-repeat;border:none"></div>
+          <div class="stat">
+            <div class="row"><span>時給</span><span>1,200pt</span></div>
+            <div class="row"><span>オプション</span><span>なし</span></div>
+            <div class="row"><span>シッティング</span><span>1時間</span></div>
+          </div>
+        </div>
+        <div class="day">
+          <div class="tab">シッターさんの1日</div>
+          <div class="cols"><div>
+            <div class="t"><time>16:00</time>仕事スタート／保育園に到着</div>
+            <div class="ar">↓</div>
+            <div class="t"><time>16:15</time>荷物をまとめお子様と降園</div>
+            <div class="ar">↓</div>
+            <div class="t"><time>16:20</time>帰り道の公園で遊ぶ</div>
+            <div class="ar">↓</div>
+            <div class="t"><time>16:50</time>ご自宅へ到着、保護者様に引き継ぎを行い、終了</div>
+          </div></div>
+        </div>
+        <div class="pay-boxes">
+          <div class="pb"><span class="k">基本料金</span><div class="v">1,200pt</div></div>
+          <div class="pl">＋</div>
+          <div class="pb"><span class="k">オプション</span><div class="v">なし</div></div>
+          <div class="pl">＋</div>
+          <div class="pb"><span class="k">交通費</span><div class="v">314pt</div></div>
+        </div>
+        <div class="total"><span class="lb">お支払い合計</span><span class="num">1,514pt</span><span class="bub">1pt=1円</span></div>
+      </div>
+      <!-- case 2 -->
+      <div class="case">
+        <div class="cap">Case 2</div>
+        <div class="sub">2歳と5歳の兄弟のシッティング</div>
+        <div class="top">
+          <div class="ph circle" style="background:url('lp-image/jpwoman2.jpg') center/cover no-repeat;border:none"></div>
+          <div class="stat">
+            <div class="row"><span>時給</span><span>1,200pt</span></div>
+            <div class="row"><span>オプション</span><span>2人目300pt/1時間</span></div>
+            <div class="row"><span>シッティング</span><span>5時間</span></div>
+          </div>
+        </div>
+        <div class="day two">
+          <div class="tab">シッターさんの1日</div>
+          <div class="cols">
+            <div>
+              <div class="t"><time>10:00</time>仕事スタート／ヒアリング15分</div>
+              <div class="ar">↓</div>
+              <div class="t"><time>10:15</time>シッティング開始／散歩の支度</div>
+              <div class="ar">↓</div>
+              <div class="t"><time>10:25</time>散歩 近くの公園</div>
+              <div class="ar">↓</div>
+              <div class="t"><time>11:00</time>帰宅</div>
+            </div>
+            <div>
+              <div class="t"><time>〜11:45</time>昼食</div>
+              <div class="ar">↓</div>
+              <div class="t"><time>12:00</time>下の子 午睡</div>
+              <div class="ar">↓</div>
+              <div class="t"><time>12:15</time>上の子と遊ぶ</div>
+              <div class="ar">↓</div>
+              <div class="t"><time>13:45</time>保護者帰宅、引き継ぎ、終了</div>
+            </div>
+          </div>
+        </div>
+        <div class="pay-boxes">
+          <div class="pb"><span class="k">基本料金</span><div class="v">6,000pt</div></div>
+          <div class="pl">＋</div>
+          <div class="pb"><span class="k">オプション</span><div class="v">1,500pt</div></div>
+          <div class="pl">＋</div>
+          <div class="pb"><span class="k">交通費</span><div class="v">946pt</div></div>
+        </div>
+        <div class="total"><span class="lb">お支払い合計</span><span class="num">8,446pt</span><span class="bub">1pt=1円</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== SENIOR VOICE ===== -->
+<section class="sec gray" id="senior_voice">
+  <div class="voice-photo"><div class="ph" style="background:url('lp-image/1000000816.jpg') center/cover no-repeat;border:none"></div></div>
+  <div class="container">
+    <h2 class="sec-h">先輩の<span class="pink">声</span></h2>
+    <div class="voices">
+      <div class="vcard">
+        <div class="tab">元保育士</div>
+        <div class="meta">時給 1,300pt<span class="k">年齢</span> 25歳</div>
+        <p>保育園の保育士として4年間働いた後、ベビーシッターになりました。保育園では一斉保育が多くやりがいもありましたが、子ども一人ひとりにしっかりと寄り添うことができないと感じていました。ベビーシッターを始めた今では<span class="em">ゆったりと子どもと関わることができ、楽しみながら仕事をする</span>ことができています。また会議や行事などの準備もないため、<span class="em">勤務時間は短くなり収入もアップ</span>しました。今までは子どもの命を預かる仕事なのに給与が見合っていないと感じていましたが、ベビママでは<span class="em">自分で時給を決めることができるためモチベーション</span>にもつながっています。</p>
+      </div>
+      <div class="voice-empty" aria-hidden="true"></div>
+      <div class="vcard">
+        <div class="tab">大学生</div>
+        <div class="meta">時給 1,400pt<span class="k">年齢</span> 21歳</div>
+        <p>保育系の大学3年生になり、空き時間が増えたので空き時間にシッターをしています。勉強したことが仕事に役立つので、<span class="em">普段の勉強にも更に力が入る</span>だけでなく、保護者やお子さんから<span class="em">たくさんのことを学ぶ</span>ことができています。仲良くなったご家庭から保育や就職についてアドバイスをいただくこともありとても役立っています。シッターを始めてからマナーや礼儀作法にも気を使うようになり、<span class="em">成長するきっかけ</span>になったと思います。</p>
+      </div>
+      <div class="vcard">
+        <div class="tab">元看護師</div>
+        <div class="meta">時給 1,500pt<span class="k">年齢</span> 30歳</div>
+        <p>元々子どもが大好きで、小児科や産婦人科の看護師をしていました。ベビーシッターで依頼するお子さんは病児・病後児が多く、<span class="em">医療の知識や経験が求められている</span>ことや預け先に困っている保護者がいることを知り、<span class="em">力になりたいと思い</span>フリーのベビーシッターに転職。仕事を始めた頃は週に数回、短時間で働くつもりだったのですが、思ったよりたくさんの依頼をいただき<span class="em">今は本格的にシッターとして働く</span>ようになりました。病児だけでなく通常のシッティングもお願いされるのでお散歩や外出先でのシッティングもあるので<span class="em">毎日がとても充実</span>しています。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FLOW ===== -->
+<section class="flow-sec" id="flow">
+  <div class="flow-hero">
+    <div class="flow-top-photo" style="background:url('lp-image/34596201_m.jpg') center 32%/cover no-repeat fixed"></div>
+    <h2 class="sec-h flow-title">仕事を始めるまでの<span class="pink">流れ</span></h2>
+  </div>
+  <div class="flow-panel">
+    <p class="lead-c">会員登録からお仕事開始までわずか<br><span style="font-family:'Yomogi';color:var(--pink);font-size:26px">3ステップ♩</span></p>
+    <div class="flow-steps">
+      <div class="fstep">
+        <div class="no">step<b>1</b></div>
+        <div class="ph circle" style="background:url('lp-image/jpwoman_tell.jpg') center/cover no-repeat;border:none"></div>
+        <h3>WEBにて会員登録</h3>
+        <p>WEBから会員登録を⾏っていただきます。</p>
+      </div>
+      <div class="fstep">
+        <div class="no">step<b>2</b></div>
+        <div class="ph circle" style="background:url('lp-image/jpwoman_doc.jpg') center/cover no-repeat;border:none"></div>
+        <h3>認可外保育施設設置届を提出</h3>
+        <p>お住いの自治体に認可外保育施設設置届を提出します。</p>
+        <p class="fine">保育者は、1日に保育する乳幼児の数が5人以下の訪問型の預かりサービスについても、平成28年4月1日から都道府県知事等への届出義務が課されています</p>
+      </div>
+      <div class="fstep">
+        <div class="no">step<b>3</b></div>
+        <div class="ph circle" style="background:url('lp-image/sitter2.jpg') center/cover no-repeat;border:none"></div>
+        <h3>本登録！お仕事開始</h3>
+        <p>本登録後、bebi-mamaのベビーシッターとしてお仕事を開始することができます。</p>
+      </div>
+    </div>
+    <div class="flow-help">
+      <span class="ttl">書き方がわからない場合</span>
+      <p><a href="#form">無料登録説明会</a>にて自治体届出の記入サポートを行なっています。書類や提出の仕方をご案内しますので是非ご参加ください。<a href="#">※自治体届出とは</a></p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== INFORMATION ===== -->
+<section class="sec gray" id="information">
+  <div class="container">
+    <h2 class="sec-h">役立ち<span class="sage">情報</span></h2>
+    <div class="acc">
+      <details>
+        <summary>マッチングサービスについて知る<span class="chev">▾</span></summary>
+        <div class="body">
+          <p>ベビママは、一般的なベビーシッター派遣サービスとは異なり、弊社にご登録いただいた依頼者とベビーシッターが直接やり取りをし、個別に契約を結んでいただくための「マッチングサービス」となっております。</p>
+          <p style="font-size:12px;color:#b19f96">※弊社とベビーシッター間に雇用関係はありません。弊社が定める一定の基準を満たした方のみが、個人事業主としてベビママに登録できるしくみです。</p>
+          <div class="pt"><span class="n">1</span><span>保護者が好きなベビーシッターを選んで仲介なしで直接依頼を頂きます。</span></div>
+          <div class="pt"><span class="n">2</span><span>ベビママがベビーシッターを保護者に個別で紹介するサービスではありません。</span></div>
+          <div class="pt"><span class="n">3</span><span>ベビーシッターの契約は、保護者とベビーシッターの両者合意のもとで結ばれる個人契約となります。</span></div>
+          <div class="pt"><span class="n">4</span><span>提供できるサービス内容やご料金は、ベビーシッターによって異なります。</span></div>
+          <div class="pt"><span class="n">5</span><span>依頼の諾否については、保護者とベビーシッターの双方が判断します。</span></div>
+        </div>
+      </details>
+      <details>
+        <summary>説明会の流れを見る<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="pt"><span class="n">1</span><span><b>WEBにて会員登録</b><br>WEBから会員登録を⾏っていただきます。プロフィール写真もお撮りしています♪</span></div>
+          <div class="pt"><span class="n">2</span><span><b>自治体届出書の記入</b><br>お住いの自治体に認可外保育施設設置届を提出します。書類や提出の仕方をご案内しますので是非ご参加ください。</span></div>
+          <div class="pt"><span class="n">3</span><span><b>初回研修</b><br>シッティングの流れや心構えなどの基礎的な研修です。</span></div>
+          <div class="pt"><span class="n">4</span><span><b>お仕事開始！</b><br>自治体届出書を提出し、自治体の受領後、すぐにbebi-mamaのベビーシッターとしてお仕事を開始することができます。</span></div>
+        </div>
+      </details>
+      <details>
+        <summary>よくあるご質問を見る<span class="chev">▾</span></summary>
+        <div class="body">
+          <div class="faqline"><div class="q">Q. 研修内容について教えてください。</div>初回研修はマナー、当⽇の流れ、気を付けるポイント、コミュニケーション、セキュリティ等の内容で約1.5時間を想定しております。</div>
+          <div class="faqline"><div class="q">Q. 学⽣でもベビーシッターになれますか？</div>学⽣の⽅でも18歳以上であればベビーシッターとして働くことが可能です。研修体制も整っているので安⼼してご登録いただけます。</div>
+          <div class="faqline"><div class="q">Q. 報酬の⽀払い⽅法について教えてください。</div>⽉末締めの翌⽉末払い（応相談）、銀⾏振込となります。</div>
+          <div class="faqline"><div class="q">Q. 月にどのくらいお仕事を紹介してもらえますか？</div>ベビママはマッチングサービスのため、ご登録いただいた利用者とベビーシッターが直接やり取りをし、個別に契約を結んでいただきます。</div>
+          <div class="faqline"><div class="q">Q. 自治体届出とは何ですか？</div>個人でベビーシッターとして働くためにはお仕事を始めてから１ヶ月以内に、お住いの自治体へ【認可外保育施設設置届】を提出する必要があります（児童福祉法第59条の2）。</div>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CONDITIONS ===== -->
+<section class="sec" id="conditions">
+  <div class="container">
+    <h2 class="sec-h">応募<span class="tan">条件</span></h2>
+    <div class="cond">
+      <div class="blk">
+        <span class="lbl">必須条件</span>
+        <p>・心身ともに健康な満18歳以上の方</p>
+      </div>
+      <div class="blk">
+        <span class="lbl wel">歓迎条件</span>
+        <p>・各種有資格者</p>
+        <div class="desc">保育士、看護師、幼稚園教諭、チャイルドマインダー、産後ドゥーラ、小学校教諭、助産師、全国保育サービス協会認定ベビーシッターなど</div>
+        <p>・保育に関するお仕事経験</p>
+        <div class="desc">保育園、幼稚園、ベビーシッター、ファミリーサポートなど</div>
+        <p>・育児経験または育児を手伝った経験</p>
+        <p>・特定分野のプロフェッショナルな知識</p>
+        <div class="desc">リトミック、英会話、ダンス、絵画、バレエ、プログラミングなど</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORM ===== -->
+<section class="form-sec" id="form">
+  <div class="container">
+    <h2 class="sec-h">無料登録説明会への<span class="pink">応募</span></h2>
+    <form class="form" action="#" method="post">
+      <div class="frow">
+        <label>お名前<span class="req">必須</span></label>
+        <div class="two"><input type="text" placeholder="姓"><input type="text" placeholder="名"></div>
+      </div>
+      <div class="frow">
+        <label>お名前フリガナ（全角カナ）<span class="req">必須</span></label>
+        <div class="two"><input type="text" placeholder="セイ"><input type="text" placeholder="メイ"></div>
+      </div>
+      <div class="frow">
+        <label>お住まいのエリア<span class="req">必須</span></label>
+        <div class="two">
+          <select>
+            <option value="">都道府県</option>
+            <option>北海道</option><option>青森県</option><option>岩手県</option><option>宮城県</option><option>秋田県</option><option>山形県</option><option>福島県</option><option>茨城県</option><option>栃木県</option><option>群馬県</option><option>埼玉県</option><option>千葉県</option><option>東京都</option><option>神奈川県</option><option>山梨県</option><option>長野県</option><option>新潟県</option><option>富山県</option><option>石川県</option><option>福井県</option><option>岐阜県</option><option>静岡県</option><option>愛知県</option><option>三重県</option><option>滋賀県</option><option>京都府</option><option>大阪府</option><option>兵庫県</option><option>奈良県</option><option>和歌山県</option><option>鳥取県</option><option>島根県</option><option>岡山県</option><option>広島県</option><option>山口県</option><option>徳島県</option><option>香川県</option><option>愛媛県</option><option>高知県</option><option>福岡県</option><option>佐賀県</option><option>長崎県</option><option>熊本県</option><option>大分県</option><option>宮崎県</option><option>鹿児島県</option><option>沖縄県</option>
+          </select>
+          <input type="text" placeholder="市区町村">
+        </div>
+        <div class="hint">※ベビママの活動メインエリアは関東は東京・埼玉・神奈川・千葉、関西は大阪・兵庫でございます。</div>
+      </div>
+      <div class="frow">
+        <label>メールアドレス<span class="req">必須</span></label>
+        <input type="email" placeholder="example@mail.com">
+      </div>
+      <div class="frow">
+        <label>お電話番号（ハイフンなし・半角）<span class="req">必須</span></label>
+        <input type="tel" placeholder="09012345678">
+      </div>
+      <div class="frow">
+        <label>ベビーシッターの経験<span class="req">必須</span></label>
+        <select><option value="">選択してください</option><option>有り</option><option>無し</option></select>
+      </div>
+      <div class="frow">
+        <label>ベビーシッター以外の保育経験<span class="req">必須</span></label>
+        <select><option value="">選択してください</option><option>有り</option><option>無し</option></select>
+      </div>
+      <div class="frow">
+        <label>自治体届出<span class="req">必須</span></label>
+        <select><option value="">選択してください</option><option>提出済み</option><option>未提出</option></select>
+      </div>
+      <div class="frow">
+        <label>希望日時・その他備考<span class="opt">任意</span></label>
+        <textarea rows="4" placeholder="平日10:00開始〜19:00終了の間にて、ご希望の日時を必ずご記載ください。土日祝の開催はしておりません。"></textarea>
+      </div>
+      <label class="agree"><input type="checkbox"><span>無料登録説明会に応募するにあたって、<a href="#">個人情報取得時の通知事項</a>に同意いたします。</span></label>
+      <button type="submit" class="submit">応募する! &gt;</button>
+    </form>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <div class="logo">bebi-mama</div>
+  <div class="cp">© bebi-mama</div>
+</footer>
+
+<script>
+(function(){
+  if(!('IntersectionObserver' in window))return;
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  document.documentElement.classList.add('js-reveal');
+  var sel='.sec-h:not(.flow-title),.case,.vcard,.fstep,.f-box,.formula,.rev-title,.lead-c,.voice-photo';
+  var els=document.querySelectorAll(sel);
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}
+    });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  els.forEach(function(el){el.classList.add('reveal');io.observe(el);});
+})();
+</script>
+
+</body>
+</html>
