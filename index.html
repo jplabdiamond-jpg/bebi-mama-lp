@@ -117,14 +117,13 @@ section{width:100%}
 .spec .note{grid-column:1/-1;text-align:center;color:#b19f96;font-size:13px;margin-top:6px}
 
 /* ===== revenue ===== */
-.hex{position:relative;width:300px;height:170px;margin:30px auto 40px;display:grid;place-items:center}
-.hex .shape{position:absolute;inset:0;background:var(--taupe);clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.hex .shape.in{inset:2px;background:#fff}
+.hex{position:relative;width:320px;height:231px;margin:30px auto 40px;display:grid;place-items:center}
+.hex .cloud-svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 6px 8px rgba(135,117,115,.15));z-index:1}
 .hex .txt{position:relative;text-align:center;z-index:2}
 .hex .txt .big{color:var(--taupe);font-size:20px}
 .hex .txt .big b{color:var(--pink);font-size:34px;font-family:"Sawarabi Mincho";font-weight:400}
 .hex .txt small{color:#b19f96;font-size:12px}
-.hex .pt{position:absolute;left:50%;top:30px;transform:translateX(-50%);font-size:17px;font-weight:700;color:var(--pink);white-space:nowrap;z-index:2}
+.hex .pt{position:absolute;left:50%;top:60px;transform:translateX(-50%);font-size:17px;font-weight:700;color:var(--pink);white-space:nowrap;z-index:2}
 .rev-title{text-align:center;font-family:"Sawarabi Mincho";font-size:22px;color:var(--taupe);letter-spacing:.1em;margin-bottom:22px}
 .formula{display:flex;justify-content:center;align-items:stretch;flex-wrap:wrap;gap:0;max-width:960px;margin:0 auto}
 .f-box{width:200px;border:1px solid var(--line);border-radius:6px;overflow:hidden;background:#fff}
@@ -215,6 +214,22 @@ section{width:100%}
 
 /* ===== form ===== */
 .form-sec{background:var(--gray);padding:64px 0}
+/* ===== access / 研修場所 ===== */
+.access-sec{background:var(--white);padding:64px 0}
+.access-wrap{max-width:960px;margin:34px auto 0;display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:stretch}
+.access-info{background:#fff;border:1px solid var(--line);border-radius:10px;padding:28px 30px}
+.access-info .name{font-size:18px;color:var(--taupe);font-weight:700;margin-bottom:14px}
+.access-info dl{display:grid;grid-template-columns:auto 1fr;gap:10px 14px;font-size:14.5px}
+.access-info dt{color:var(--pink);font-weight:700;white-space:nowrap}
+.access-info dd{color:var(--taupe)}
+.access-info .note{margin-top:16px;font-size:13px;color:var(--sage);font-weight:700}
+.access-map{border-radius:10px;overflow:hidden;border:1px solid var(--line);min-height:300px}
+.access-map iframe{width:100%;height:100%;min-height:300px;border:0;display:block}
+@media(max-width:820px){
+  .access-wrap{grid-template-columns:1fr;gap:20px}
+  .access-map{min-height:260px}
+  .access-map iframe{min-height:260px}
+}
 .form{max-width:720px;margin:34px auto 0;background:#fff;border:1px solid var(--line);border-radius:8px;padding:34px}
 .frow{margin-bottom:22px}
 .frow label{display:block;font-size:15px;color:var(--taupe);margin-bottom:8px}
@@ -260,6 +275,8 @@ footer .cp{font-size:11px;color:#b19f96;margin-top:12px}
   .hero .inner{position:absolute;inset:0;padding:32px 20px}
   .hero .catch{margin-top:44px}
   .hero .cta{padding:13px 20px;font-size:15px;letter-spacing:.03em;max-width:100%;white-space:nowrap;box-shadow:3px 3px 0 rgba(135,117,115,.18)}
+  .sec-h .strong-m{font-weight:700;-webkit-text-stroke:.7px currentColor;text-shadow:0 0 5px #fff,0 0 5px #fff,0 1px 2px #fff}
+  .deco.dots.pink{opacity:.14}
 }
 
 /* ===== motion / animations ===== */
@@ -395,7 +412,7 @@ footer .cp{font-size:11px;color:#b19f96;margin-top:12px}
 <section class="sec gray" id="merit">
   <div class="deco dots sage" style="top:20px;right:0"></div>
   <div class="container">
-    <h2 class="sec-h">ベビママで働く<span class="sage">メリット</span></h2>
+    <h2 class="sec-h">ベビママで働く<span class="sage strong-m">メリット</span></h2>
     <div class="merit-grid">
       <div class="merit-item">
         <div class="no"><span class="m">merit</span><span class="n">1</span></div>
@@ -421,7 +438,7 @@ footer .cp{font-size:11px;color:#b19f96;margin-top:12px}
 <section class="sec" id="job">
   <div class="deco dots tan drift" style="top:30px;left:0"></div>
   <div class="container">
-    <h2 class="sec-h">ベビーシッターの<span class="tan">仕事内容</span></h2>
+    <h2 class="sec-h"><span class="strong-m">ベビーシッター</span>の<span class="tan">仕事内容</span></h2>
     <div class="job-wrap">
       <div class="job-photo">
         <div class="ph" style="background:url('lp-image/1000002253.jpg') center 40%/cover no-repeat"></div>
@@ -445,7 +462,7 @@ footer .cp{font-size:11px;color:#b19f96;margin-top:12px}
   <div class="container">
     <h2 class="sec-h">ベビママの<span class="pink">報酬・収入</span></h2>
     <div class="hex">
-      <div class="shape"></div><div class="shape in"></div>
+      <svg class="cloud-svg" viewBox="-12 -12 824 601" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="none" aria-hidden="true"><path fill="#fff" stroke="var(--pink)" stroke-width="8" stroke-linejoin="round" d="M731.334,264.774c7.32-15.151,11.415-32.144,11.415-50.094c0-63.766-51.688-115.448-115.447-115.448 c-7.151,0-14.138,0.682-20.929,1.938c-24.87-58.623-82.935-99.727-150.625-99.727c-54.554,0-102.849,26.735-132.563,67.799 c-17.638-6.525-36.716-10.083-56.639-10.083c-87.046,0-158.186,68.035-163.226,153.824C44.646,230.99,2,285.6,2,350.154 c0,78.568,63.108,142.332,141.393,143.47c23.995,45.757,71.91,76.994,127.16,76.994c39.858,0,75.897-16.239,101.9-42.457 c13.553,26.203,45.605,42.841,78.22,46.804c51.032,6.217,86.129-21.257,112.418-54.349c22.215,14.085,48.557,21.093,76.783,22.282 C734.477,546.901,798,474.777,798,382.242C798,337.796,782.1,292.956,731.334,264.774z"/></svg>
       <div class="pt">1pt＝1円</div>
       <div class="txt"><div class="big">時給<b>1,200pt</b>〜</div><small>ご自身で自由に設定できます</small></div>
     </div>
@@ -726,6 +743,27 @@ footer .cp{font-size:11px;color:#b19f96;margin-top:12px}
       <label class="agree"><input type="checkbox"><span>無料登録説明会に応募するにあたって、<a href="#">個人情報取得時の通知事項</a>に同意いたします。</span></label>
       <button type="submit" class="submit">応募する! &gt;</button>
     </form>
+  </div>
+</section>
+
+<!-- ===== ACCESS / 研修場所 ===== -->
+<section class="access-sec" id="access">
+  <div class="container">
+    <h2 class="sec-h">登録説明・<span class="pink">研修場所</span></h2>
+    <div class="access-wrap">
+      <div class="access-info">
+        <div class="name">FPGリンクス神南 5階</div>
+        <dl>
+          <dt>住所</dt><dd>〒150-0041<br>東京都渋谷区神南1丁目11番4号<br>FPGリンクス神南 5階</dd>
+          <dt>受付時間</dt><dd>9時〜18時まで</dd>
+          <dt>アクセス</dt><dd>JR各線「渋谷駅」ハチ公口 徒歩3分<br>東京メトロ副都心線「明治神宮前駅」徒歩10分</dd>
+        </dl>
+        <div class="note">◎登録説明会・研修を行う場所です</div>
+      </div>
+      <div class="access-map">
+        <iframe src="https://maps.google.com/maps?q=%E6%9D%B1%E4%BA%AC%E9%83%BD%E6%B8%8B%E8%B0%B7%E5%8C%BA%E7%A5%9E%E5%8D%971%E4%B8%81%E7%9B%AE11%E7%95%AA4%E5%8F%B7%20FPG%E3%83%AA%E3%83%B3%E3%82%AF%E3%82%B9%E7%A5%9E%E5%8D%97&z=16&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="登録説明・研修場所 地図"></iframe>
+      </div>
+    </div>
   </div>
 </section>
 
